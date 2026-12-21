@@ -162,7 +162,6 @@
     }
 
     .card .emoji { font-size: 30px; }
-
     .card h3 { margin: 13px 0 7px; }
 
     .card p {
@@ -248,6 +247,7 @@
       background: #091321;
       color: white;
       font: inherit;
+      color-scheme: dark;
     }
 
     .form textarea { min-height: 95px; resize: vertical; }
@@ -271,12 +271,12 @@
     }
 
     .contact-card {
+      min-width: 0;
       background: var(--panel);
       border: 1px solid #20324b;
       border-radius: 13px;
       padding: 23px;
       text-align: center;
-      min-width: 0;
     }
 
     .contact-card strong {
@@ -311,7 +311,6 @@
     }
 
     summary { cursor: pointer; font-weight: bold; }
-
     details p { color: var(--muted); margin-bottom: 0; }
 
     footer {
@@ -460,12 +459,7 @@
           <input id="date" name="Preferred Date" type="date" required>
 
           <label for="time">Preferred Time</label>
-          <select id="time" name="Preferred Time" required>
-            <option value="">Choose a time</option>
-            <option>Morning</option>
-            <option>Afternoon</option>
-            <option>Evening</option>
-          </select>
+          <input id="time" name="Preferred Time" type="time" step="900" required>
 
           <label for="address">Service Address</label>
           <input
@@ -476,15 +470,17 @@
             autocomplete="street-address"
             required
           >
-          <p id="address-status" class="small-note">
-            We currently serve Los Banos, CA. We'll confirm your address before accepting the request.
+          <p class="small-note">
+            We currently serve Los Banos, CA. We'll confirm that your address is in our service area.
           </p>
 
           <label for="details">Anything Else?</label>
           <textarea id="details" name="Additional Details" placeholder="Extra information (optional)"></textarea>
 
           <button class="btn" type="submit">Send Booking Request</button>
-          <p class="small-note">This is a request, not a confirmed appointment. We'll contact you to confirm availability. Payment is cash after cleaning.</p>
+          <p class="small-note">
+            This is a request, not a confirmed appointment. We'll contact you to confirm availability. Payment is cash after cleaning.
+          </p>
         </form>
       </div>
     </section>
@@ -521,7 +517,7 @@
           <div class="contact-card">
             <div class="emoji">✉️</div>
             <strong>Email</strong>
-            <p>Send us a message.</p>
+            <p>Send us an email.</p>
             <a href="mailto:binmaxxingcleaning@gmail.com">binmaxxingcleaning@gmail.com</a>
           </div>
         </div>
@@ -577,15 +573,5 @@
       <p>© 2026 BinMaxxing. All rights reserved.</p>
     </div>
   </footer>
-
-  <script>
-    const addressInput = document.getElementById("address");
-    const addressStatus = document.getElementById("address-status");
-
-    addressInput.addEventListener("change", () => {
-      addressStatus.textContent =
-        "We'll review your address and confirm whether it's within our Los Banos service area.";
-    });
-  </script>
 </body>
 </html>
