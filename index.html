@@ -1,223 +1,580 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BinMaxxing | Trash Bin Cleaning</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+  <title>BinMaxxing | Trash Bin Cleaning</title>
+  <meta name="description" content="BinMaxxing provides trash bin cleaning in Los Banos, California. One-time cleaning for $10 per bin.">
 
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+  <style>
+    :root {
+      --bg: #080d19;
+      --panel: #111b2d;
+      --blue: #168cff;
+      --light: #eaf3ff;
+      --muted: #9eacc1;
+    }
 
-body {
-  background: #080d18;
-  color: white;
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
-}
+    * { box-sizing: border-box; scroll-behavior: smooth; }
 
-header {
-  padding: 22px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #1b2b45;
-}
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--light);
+      line-height: 1.6;
+    }
 
-.logo {
-  font-size: 25px;
-  font-weight: 900;
-}
+    a { color: inherit; text-decoration: none; }
 
-.logo span, h1 span {
-  color: #168bff;
-}
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
 
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 20px;
-  font-size: 14px;
-}
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(8,13,25,.94);
+      border-bottom: 1px solid #1d2c43;
+      backdrop-filter: blur(12px);
+    }
 
-.hero {
-  text-align: center;
-  padding: 110px 20px 100px;
-  background: radial-gradient(ellipse, #12366a 0%, #080d18 70%);
-}
+    nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
 
-.tag {
-  color: #42a5ff;
-  letter-spacing: 3px;
-  font-size: 12px;
-  font-weight: bold;
-}
+    .logo {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
 
-h1 {
-  font-size: clamp(42px, 8vw, 76px);
-  line-height: 1.05;
-  margin: 20px 0;
-}
+    .logo span { color: var(--blue); }
 
-.hero p {
-  color: #b8c6d9;
-  max-width: 550px;
-  margin: 0 auto 30px;
-}
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+      font-size: 14px;
+      color: var(--muted);
+    }
 
-.btn {
-  display: inline-block;
-  background: #168bff;
-  color: white;
-  padding: 14px 27px;
-  border-radius: 7px;
-  text-decoration: none;
-  font-weight: bold;
-}
+    .navlinks a:hover { color: white; }
 
-section {
-  padding: 70px 8%;
-  text-align: center;
-}
+    .btn {
+      display: inline-block;
+      background: var(--blue);
+      color: white;
+      padding: 13px 21px;
+      border-radius: 9px;
+      font-weight: 800;
+      border: 0;
+      cursor: pointer;
+      transition: .2s;
+    }
 
-h2 {
-  font-size: 34px;
-  margin-bottom: 15px;
-}
+    .btn:hover { background: #0875dc; transform: translateY(-2px); }
 
-.muted {
-  color: #a8b6ca;
-}
+    .btn.secondary {
+      background: transparent;
+      border: 1px solid #38516e;
+    }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-  margin-top: 35px;
-}
+    .hero {
+      padding: 105px 0 90px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 0%, #123c70 0%, transparent 58%),
+        var(--bg);
+    }
 
-.card {
-  background: #101b2e;
-  border: 1px solid #1c3455;
-  padding: 30px 20px;
-  border-radius: 12px;
-}
+    .tag {
+      display: inline-block;
+      padding: 7px 13px;
+      border: 1px solid #24558a;
+      background: #102644;
+      color: #8fc7ff;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
 
-.emoji {
-  font-size: 38px;
-}
+    h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.04;
+      margin: 23px 0;
+      letter-spacing: -3px;
+    }
 
-.card h3 {
-  margin: 12px 0;
-  color: #42a5ff;
-}
+    h1 span { color: var(--blue); }
 
-.contact {
-  background: #0d1728;
-}
+    .hero p {
+      color: var(--muted);
+      max-width: 590px;
+      margin: 0 auto 30px;
+      font-size: 18px;
+    }
 
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #8191a8;
-  border-top: 1px solid #1b2b45;
-}
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
-@media (max-width: 600px) {
-  header {
-    flex-direction: column;
-    gap: 12px;
-  }
+    section { padding: 76px 0; }
 
-  nav a {
-    margin: 0 8px;
-  }
+    .section-heading {
+      text-align: center;
+      margin-bottom: 38px;
+    }
 
-  .hero {
-    padding: 80px 20px;
-  }
-}
-</style>
+    .section-heading h2 {
+      font-size: clamp(29px, 4vw, 42px);
+      margin: 0 0 9px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid #20324b;
+      padding: 27px;
+      border-radius: 15px;
+    }
+
+    .card .emoji { font-size: 30px; }
+
+    .card h3 { margin: 13px 0 7px; }
+
+    .card p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .pricing {
+      background: #0d1626;
+      border-top: 1px solid #1d2c43;
+      border-bottom: 1px solid #1d2c43;
+    }
+
+    .price-card {
+      max-width: 470px;
+      margin: auto;
+      text-align: center;
+      background: linear-gradient(145deg, #142b49, #101a2b);
+      border: 1px solid #2867a8;
+      border-radius: 18px;
+      padding: 38px 25px;
+    }
+
+    .price {
+      font-size: 64px;
+      font-weight: 900;
+      color: white;
+      line-height: 1.2;
+    }
+
+    .price small {
+      font-size: 17px;
+      color: var(--muted);
+      font-weight: normal;
+    }
+
+    .price-card p { color: var(--muted); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step-number {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--blue);
+      font-weight: bold;
+    }
+
+    .booking {
+      background: #0d1626;
+      border-top: 1px solid #1d2c43;
+      border-bottom: 1px solid #1d2c43;
+    }
+
+    .form {
+      max-width: 680px;
+      margin: auto;
+      background: var(--panel);
+      padding: 30px;
+      border: 1px solid #20324b;
+      border-radius: 16px;
+    }
+
+    .form label {
+      display: block;
+      margin: 15px 0 6px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .form input, .form select, .form textarea {
+      width: 100%;
+      padding: 13px;
+      border-radius: 8px;
+      border: 1px solid #344963;
+      background: #091321;
+      color: white;
+      font: inherit;
+    }
+
+    .form textarea { min-height: 95px; resize: vertical; }
+
+    .form button {
+      width: 100%;
+      margin-top: 22px;
+      font-size: 16px;
+    }
+
+    .small-note {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 13px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .contact-card {
+      background: var(--panel);
+      border: 1px solid #20324b;
+      border-radius: 13px;
+      padding: 23px;
+      text-align: center;
+    }
+
+    .contact-card strong {
+      display: block;
+      margin: 8px 0;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 12px;
+    }
+
+    .contact-card a { color: #75baff; font-weight: bold; }
+
+    .faq {
+      max-width: 760px;
+      margin: auto;
+    }
+
+    details {
+      background: var(--panel);
+      border: 1px solid #20324b;
+      border-radius: 10px;
+      padding: 17px 20px;
+      margin: 11px 0;
+    }
+
+    summary { cursor: pointer; font-weight: bold; }
+
+    details p { color: var(--muted); margin-bottom: 0; }
+
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid #1d2c43;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    footer a { color: #75baff; margin: 0 7px; }
+
+    @media (max-width: 720px) {
+      .navlinks { gap: 11px; font-size: 12px; }
+      .navlinks a:not(.btn) { display: none; }
+      .grid, .steps, .contact-grid { grid-template-columns: 1fr; }
+      .hero { padding: 75px 0; }
+      .form { padding: 21px; }
+    }
+  </style>
 </head>
 
 <body>
-
-<header>
-  <div class="logo">BIN<span>MAXXING</span></div>
-  <nav>
-    <a href="#services">Services</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
-<main>
-
-<div class="hero">
-  <div class="tag">LOS BANOS, CALIFORNIA</div>
-
-  <h1>DIRTY BINS?<br><span>WE GOT YOU.</span></h1>
-
-  <p>
-    We’re here to help make your trash bins fresh,
-    clean, and ready for the next pickup.
-  </p>
-
-  <a class="btn" href="#contact">GET IN TOUCH</a>
-</div>
-
-<section id="services">
-  <h2>What We Do</h2>
-  <p class="muted">Giving your trash bins a fresh start.</p>
-
-  <div class="cards">
-
-    <div class="card">
-      <div class="emoji">🗑️</div>
-      <h3>Bin Cleaning</h3>
-      <p class="muted">Cleaning service for residential trash bins.</p>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="logo" href="#">BIN<span>MAXXING</span></a>
+        <div class="navlinks">
+          <a href="#services">Services</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#booking">Booking</a>
+          <a href="#contact" class="btn">Contact Us</a>
+        </div>
+      </nav>
     </div>
+  </header>
 
-    <div class="card">
-      <div class="emoji">💦</div>
-      <h3>Fresh Rinse</h3>
-      <p class="muted">A rinse to help wash away leftover grime.</p>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="tag">LOS BANOS, CALIFORNIA</span>
+        <h1>DIRTY BINS?<br><span>WE GOT YOU.</span></h1>
+        <p>Making dirty trash bins fresh again. Simple, affordable, one-time bin cleaning.</p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn">Request a Cleaning</a>
+          <a href="tel:2092853389" class="btn secondary">Call Us</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-heading">
+          <h2>WHAT WE DO</h2>
+          <p>A cleaner bin starts here.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="emoji">🗑️</div>
+            <h3>Trash Bin Cleaning</h3>
+            <p>Cleaning service for your household trash bins.</p>
+          </div>
+          <div class="card">
+            <div class="emoji">💦</div>
+            <h3>Deep Rinse</h3>
+            <p>A thorough rinse to help wash away leftover grime.</p>
+          </div>
+          <div class="card">
+            <div class="emoji">✨</div>
+            <h3>Fresh Finish</h3>
+            <p>We leave your bin looking fresher and ready to use.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <div class="section-heading">
+          <h2>SIMPLE PRICING</h2>
+          <p>No subscriptions. No complicated plans.</p>
+        </div>
+        <div class="price-card">
+          <div class="price">$10 <small>/ bin</small></div>
+          <p>One-time cleaning</p>
+          <p>Pay with cash after the cleaning is complete.</p>
+          <a href="#booking" class="btn">Book a Cleaning</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-heading">
+          <h2>HOW IT WORKS</h2>
+          <p>Getting started is easy.</p>
+        </div>
+        <div class="steps">
+          <div class="card">
+            <span class="step-number">1</span>
+            <h3>Request</h3>
+            <p>Send us a booking request with your details.</p>
+          </div>
+          <div class="card">
+            <span class="step-number">2</span>
+            <h3>Confirm</h3>
+            <p>We'll contact you to confirm the date and time.</p>
+          </div>
+          <div class="card">
+            <span class="step-number">3</span>
+            <h3>Get Clean</h3>
+            <p>We complete the cleaning and collect cash payment afterward.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="container">
+        <div class="section-heading">
+          <h2>REQUEST A CLEANING</h2>
+          <p>Fill this out and we'll get back to you.</p>
+        </div>
+
+        <!-- Replace YOUR_EMAIL_HERE with an approved business email. -->
+        <form class="form" action="https://formsubmit.co/YOUR_EMAIL_HERE" method="POST">
+          <input type="hidden" name="_subject" value="New BinMaxxing Booking Request">
+          <input type="hidden" name="_captcha" value="true">
+
+          <label for="name">Full Name</label>
+          <input id="name" name="Name" type="text" placeholder="Your name" required>
+
+          <label for="phone">Phone Number</label>
+          <input id="phone" name="Customer Phone" type="tel" placeholder="Your phone number" required>
+
+          <label for="bins">Number of Bins</label>
+          <select id="bins" name="Number of Bins" required>
+            <option value="">Choose an amount</option>
+            <option>1 bin</option>
+            <option>2 bins</option>
+            <option>3 bins</option>
+            <option>4 bins</option>
+            <option>5 or more bins</option>
+          </select>
+
+          <label for="date">Preferred Date</label>
+          <input id="date" name="Preferred Date" type="date" required>
+
+          <label for="time">Preferred Time</label>
+          <select id="time" name="Preferred Time" required>
+            <option value="">Choose a time</option>
+            <option>Morning</option>
+            <option>Afternoon</option>
+            <option>Evening</option>
+          </select>
+
+          <label for="address">Service Address</label>
+          <input
+            id="address"
+            name="Service Address"
+            type="text"
+            placeholder="Start typing your Los Banos address..."
+            autocomplete="off"
+            required
+          >
+          <p id="address-status" class="small-note">
+            Address suggestions are limited to Los Banos, CA.
+          </p>
+
+          <label for="details">Anything Else?</label>
+          <textarea id="details" name="Additional Details" placeholder="Extra information (optional)"></textarea>
+
+          <button class="btn" type="submit">Send Booking Request</button>
+          <p class="small-note">This is a request, not a confirmed appointment. We'll contact you to confirm availability. Payment is cash after cleaning.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <h2>GET IN TOUCH</h2>
+          <p>Questions? Reach out to BinMaxxing.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="emoji">📞</div>
+            <strong>Call or Text</strong>
+            <p>Contact us about a cleaning.</p>
+            <a href="tel:2092853389">209-285-3389</a>
+          </div>
+
+          <div class="contact-card">
+            <div class="emoji">📸</div>
+            <strong>Instagram</strong>
+            <p>Follow BinMaxxing.</p>
+            <a href="https://www.instagram.com/bin_maxxing/" target="_blank" rel="noopener noreferrer">@bin_maxxing</a>
+          </div>
+
+          <div class="contact-card">
+            <div class="emoji">🎵</div>
+            <strong>TikTok</strong>
+            <p>Check out our TikTok.</p>
+            <a href="https://www.tiktok.com/@binmaxxing5" target="_blank" rel="noopener noreferrer">@binmaxxing5</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-heading">
+          <h2>FAQ</h2>
+          <p>A few things you might be wondering.</p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>How much does it cost?</summary>
+            <p>It's $10 per bin for a one-time cleaning.</p>
+          </details>
+          <details>
+            <summary>Do you have subscriptions?</summary>
+            <p>No. Every cleaning is a one-time service.</p>
+          </details>
+          <details>
+            <summary>How do I pay?</summary>
+            <p>Cash payment is collected after the cleaning.</p>
+          </details>
+          <details>
+            <summary>Where do you provide service?</summary>
+            <p>We currently serve Los Banos, California. Contact us to check whether your address is in our service area.</p>
+          </details>
+          <details>
+            <summary>Is my appointment automatically confirmed?</summary>
+            <p>No. We'll contact you after receiving your request to confirm the date and time.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="logo">BIN<span>MAXXING</span></div>
+      <p>We clean. You shine.</p>
+      <p>Los Banos, California · 209-285-3389</p>
+      <p>
+        <a href="https://www.instagram.com/bin_maxxing/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        ·
+        <a href="https://www.tiktok.com/@binmaxxing5" target="_blank" rel="noopener noreferrer">TikTok</a>
+        ·
+        <a href="tel:2092853389">Call</a>
+      </p>
+      <p>© 2026 BinMaxxing. All rights reserved.</p>
     </div>
+  </footer>
 
-    <div class="card">
-      <div class="emoji">✨</div>
-      <h3>Fresh Start</h3>
-      <p class="muted">A cleaner bin and a fresher space.</p>
-    </div>
+  <!-- Google Places autocomplete setup goes here after you create a restricted API key. -->
+  <script>
+    // Address suggestions are not active until Google Places is configured.
+    // The form currently accepts manually entered addresses.
+    const addressInput = document.getElementById("address");
+    const addressStatus = document.getElementById("address-status");
 
-  </div>
-</section>
-
-<section id="about">
-  <h2>Why BinMaxxing?</h2>
-  <p class="muted">
-    We believe clean bins make a difference.
-    Our goal is to make bin cleaning simple and
-    convenient for the Los Banos community.
-  </p>
-</section>
-
-<section class="contact" id="contact">
-  <h2>Ready for a Cleaner Bin?</h2>
-  <p class="muted">Get in touch to ask about a cleaning.</p>
-  <p style="margin-top:25px;color:#42a5ff;font-weight:bold;">
-    BINMAXXING
-  </p>
-</section>
-
-</main>
-
-<footer>
-  © 2026 BinMaxxing. All rights reserved.
-</footer>
-
+    addressInput.addEventListener("change", () => {
+      addressStatus.textContent =
+        "Please make sure your address is in Los Banos, CA. We'll confirm the service area.";
+    });
+  </script>
 </body>
 </html>
